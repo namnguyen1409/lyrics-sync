@@ -30,7 +30,7 @@ interface StoreState {
   prevWord: () => void;
 }
 
-export const useStore = create<StoreState>((set, get) => ({
+export const useStore = create<StoreState>((set, _) => ({
   project: null,
   syncMode: 'line',
   currentLineIndex: 0,

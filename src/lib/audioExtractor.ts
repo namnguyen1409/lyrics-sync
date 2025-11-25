@@ -79,8 +79,16 @@ class AudioExtractor {
 
         this.ffmpeg.FS("unlink", input);
         this.ffmpeg.FS("unlink", output);
+        let safeBuffer: ArrayBuffer;
+        if (data instanceof Uint8Array) {
+            safeBuffer = data.slice().buffer;
+        } else if (data && (data as any).buffer instanceof ArrayBuffer) {
+            safeBuffer = (data as any).buffer;
+        } else {
+            safeBuffer = new Uint8Array(Array.from(data as any)).buffer;
+        }
+        const blob = new Blob([safeBuffer], { type: "audio/mp3" });
 
-        const blob = new Blob([data.buffer], { type: "audio/mp3" });
         const file = new File([blob], videoFile.name.replace(/\.[^/.]+$/, ".mp3"), { type: "audio/mp3" });
 
         onProgress?.({
